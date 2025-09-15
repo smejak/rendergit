@@ -1,0 +1,25 @@
+# uv.lock - uv compatible lockfile for the rendergit package
+
+[[package]]
+name = "markdown"
+version = "3.8.2"
+description = "Python Markdown"
+source = { type = "registry", url = "https://pypi.org/project/markdown/3.8.2" }
+hashes = ["sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+requires-dist = []
+
+[[package]]
+name = "pygments"
+version = "2.19.2"
+description = "Pygments: syntax highlighting for code"
+source = { type = "registry", url = "https://pypi.org/project/pygments/2.19.2" }
+hashes = ["sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]
+requires-dist = []
+
+[[package]]
+name = "rendergit"
+version = "0.1.0"
+description = "Render a GitHub repo into a single static HTML page"
+source = { type = "path", path = "." }
+dependencies = ["markdown>=3.8.2", "pygments>=2.19.2"]
+requires-dist = ["markdown>=3.8.2", "pygments>=2.19.2"]
