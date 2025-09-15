@@ -1,0 +1,19 @@
+# uv.lock
+
+[[package]]
+name = "markdown"
+version = "3.8.2"
+source = { type = "registry", url = "https://pypi.org/project/markdown/" }
+hashes = ["sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+
+[[package]]
+name = "pygments"
+version = "2.19.2"
+source = { type = "registry", url = "https://pypi.org/project/pygments/" }
+hashes = ["sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]
+
+[[package]]
+name = "rendergit"
+version = "0.1.0"
+editable = true
+requires-dist = ["markdown>=3.8.2","pygments>=2.19.2"]
