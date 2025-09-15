@@ -1,0 +1,22 @@
+# uv.lock
+# uv lockfile for Python >=3.10
+
+[[package]]
+name = "markdown"
+version = "3.8.2"
+source = { type = "registry", url = "https://pypi.org/simple/markdown" }
+requires-dist = []
+
+[[package]]
+name = "pygments"
+version = "2.19.2"
+source = { type = "registry", url = "https://pypi.org/simple/pygments" }
+requires-dist = []
+
+[[package]]
+name = "rendergit"
+version = "0.1.0"
+editable = true
+source = { type = "path", url = "." }
+dependencies = ["markdown>=3.8.2", "pygments>=2.19.2"]
+requires-dist = ["markdown>=3.8.2", "pygments>=2.19.2"]
