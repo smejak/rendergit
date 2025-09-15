@@ -1,0 +1,22 @@
+# uv.lock
+
+python = ">=3.10"
+
+[[package]]
+name = "markdown"
+version = "3.8.2"
+source = "pypi"
+hashes = ["sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+
+[[package]]
+name = "pygments"
+version = "2.19.2"
+source = "pypi"
+hashes = ["sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]
+
+[[package]]
+name = "rendergit"
+version = "0.1.0"
+source = "editable"
+path = "."
+requires-dist = ["markdown>=3.8.2", "pygments>=2.19.2"]

@@ -2,50 +2,23 @@
 
 > Just show me the code.
 
-Tired of clicking around complex file hierarchies of GitHub repos? Do you just want to see all of the code on a single page? Enter `rendergit`. Flatten any GitHub repository into a single, searchable HTML page with syntax highlighting, markdown rendering, and a clean sidebar navigation. Perfect for code review, exploration, and an instant Ctrl+F experience.
+Tired of clicking around complex file hierarchies of GitHub repos? Do you want to see all of the code on a single, static HTML page? Enter `rendergit`. Flatten any GitHub repository into a single, static HTML page with syntax highlighting, markdown rendering, and a clean sidebar navigation. Perfect for code review, exploration, and an instant Ctrl+F experience.
 
-## Basic usage
+## uv usage
 
-Git clone / pip install this repo somewhere:
-
-```bash
-git clone https://github.com/karpathy/rendergit
-pip install -e .
-```
-
-Now you can just `rendergit` any GitHub url e.g.:
+Install via uv tool and run the CLI against a repo:
 
 ```bash
-rendergit https://github.com/karpathy/nanoGPT
+uv tool install git+https://github.com/karpathy/rendergit
+rendergit https://github.com/karpathy/nanogpt
 ```
-
-The code will:
-1. Clone the repo to a temporary directory
-2. Render its source code into a single static temporary HTML file
-3. Automatically open the file in your browser
-
-Once open, you can toggle between two views:
-- **👤 Human View**: Browse with syntax highlighting, sidebar navigation, visual goodies
-- **🤖 LLM View**: Copy the entire codebase as CXML text to paste into Claude, ChatGPT, etc.
-
-There's a few other smaller options, see the code.
 
 ## Features
 
-- **Dual view modes** - toggle between Human and LLM views
-  - **👤 Human View**: Pretty interface with syntax highlighting and navigation
-  - **🤖 LLM View**: Raw CXML text format - perfect for copying to Claude/ChatGPT for code analysis
-- **Syntax highlighting** for code files via Pygments
-- **Markdown rendering** for README files and docs
-- **Smart filtering** - skips binaries and oversized files
-- **Directory tree** overview at the top
-- **Sidebar navigation** with file links and sizes
-- **Responsive design** that works on mobile
-- **Search-friendly** - use Ctrl+F to find anything across all files
-
-## Contributing
-
-I vibe coded this utility a few months ago but I keep using it very often so I figured I'd just share it. I don't super intend to maintain or support it though.
+- Dual view modes - toggle between Human and LLM views
+- Syntax highlighting for code files via Pygments
+- Markdown rendering for README files and docs
+- Sidebar navigation and a lightweight, static HTML output
 
 ## License
 
