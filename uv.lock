@@ -1,0 +1,10 @@
+{
+  "python": ">=3.10",
+  "packages": [
+    {"name": "markdown", "version": "3.8.2"},
+    {"name": "pygments", "version": "2.19.2"}
+  ],
+  "editable": [
+    {"name": "render-git", "path": "."}
+  ]
+}
