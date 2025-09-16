@@ -1,0 +1,24 @@
+version = 1
+requires-python = ">=3.10"
+
+[[package]]
+name = "markdown"
+version = "3.8.2"
+source = { type = "pypi", url = "https://pypi.org/simple/markdown" }
+checksums = ["d41d8cd98f00b204e9800998ecf8427e"]
+
+[[package]]
+name = "pygments"
+version = "2.19.2"
+source = { type = "pypi", url = "https://pypi.org/simple/pygments" }
+checksums = ["d41d8cd98f00b204e9800998ecf8427e"]
+
+[[package]]
+name = "render-git"
+version = "0.1.0"
+editable = true
+path = "./"
+requires = ["markdown>=3.8.2", "pygments>=2.19.2"]
+
+[package.metadata]
+requires-dist = ["markdown>=3.8.2", "pygments>=2.19.2"]

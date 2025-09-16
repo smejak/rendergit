@@ -109,14 +109,12 @@ def looks_binary(path: pathlib.Path) -> bool:
             chunk = f.read(8192)
         if b"\x00" in chunk:
             return True
-        # Heuristic: try UTF-8 decode; if it hard-fails, likely binary
         try:
             chunk.decode("utf-8")
         except UnicodeDecodeError:
             return True
         return False
     except Exception:
-        # If unreadable, treat as binary to be safe
         return True
 
 
@@ -126,7 +124,6 @@ def decide_file(path: pathlib.Path, repo_root: pathlib.Path, max_bytes: int) -> 
         size = path.stat().st_size
     except FileNotFoundError:
         size = 0
-    # Ignore VCS and build junk
     if "/.git/" in f"/{rel}/" or rel.startswith(".git/"):
         return FileInfo(path, rel, size, RenderDecision(False, "ignored"))
     if size > max_bytes:
@@ -229,20 +226,15 @@ def build_html(repo_url: str, repo_dir: pathlib.Path, head_commit: str, infos: L
     formatter = HtmlFormatter(nowrap=False)
     pygments_css = formatter.get_style_defs('.highlight')
 
-    # Stats
     rendered = [i for i in infos if i.decision.include]
     skipped_binary = [i for i in infos if i.decision.reason == "binary"]
     skipped_large = [i for i in infos if i.decision.reason == "too_large"]
     skipped_ignored = [i for i in infos if i.decision.reason == "ignored"]
     total_files = len(rendered) + len(skipped_binary) + len(skipped_large) + len(skipped_ignored)
 
-    # Directory tree
     tree_text = try_tree_command(repo_dir)
-    
-    # Generate CXML text for LLM view
     cxml_text = generate_cxml_text(infos, repo_dir)
 
-    # Table of contents
     toc_items: List[str] = []
     for i in rendered:
         anchor = slugify(i.rel)
@@ -252,7 +244,6 @@ def build_html(repo_url: str, repo_dir: pathlib.Path, head_commit: str, infos: L
         )
     toc_html = "".join(toc_items)
 
-    # Render file sections
     sections: List[str] = []
     for i in rendered:
         anchor = slugify(i.rel)
@@ -268,14 +259,13 @@ def build_html(repo_url: str, repo_dir: pathlib.Path, head_commit: str, infos: L
         except Exception as e:
             body_html = f'<pre class="error">Failed to render: {html.escape(str(e))}</pre>'
         sections.append(f"""
-<section class="file-section" id="file-{anchor}">
-  <h2>{html.escape(i.rel)} <span class="muted">({bytes_human(i.size)})</span></h2>
-  <div class="file-body">{body_html}</div>
-  <div class="back-top"><a href="#top">↑ Back to top</a></div>
+<section class=\"file-section\" id=\"file-{anchor}\">
+  <h2>{html.escape(i.rel)} <span class=\"muted\">({bytes_human(i.size)})</span></h2>
+  <div class=\"file-body\">{body_html}</div>
+  <div class=\"back-top\"><a href=\"#top\">↑ Back to top</a></div>
 </section>
-""")
+""" )
 
-    # Skips lists
     def render_skip_list(title: str, items: List[FileInfo]) -> str:
         if not items:
             return ""
@@ -294,13 +284,12 @@ def build_html(repo_url: str, repo_dir: pathlib.Path, head_commit: str, infos: L
         render_skip_list("Skipped large files", skipped_large)
     )
 
-    # HTML with left sidebar TOC
     return f"""
 <!DOCTYPE html>
-<html lang="en">
+<html lang=\"en\">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset=\"utf-8\" />
+<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
 <title>Flattened repo – {html.escape(repo_url)}</title>
 <style>
   body {{
@@ -394,42 +383,41 @@ def build_html(repo_url: str, repo_dir: pathlib.Path, head_commit: str, infos: L
 <body>
 <a id="top"></a>
 
-<div class="page">
-  <nav id="sidebar"><div class="sidebar-inner">
+<div class=\"page\">
+  <nav id=\"sidebar\"><div class=\"sidebar-inner\">
       <h2>Contents ({len(rendered)})</h2>
-      <ul class="toc toc-sidebar">
-        <li><a href="#top">↑ Back to top</a></li>
+      <ul class=\"toc toc-sidebar\">
+        <li><a href=\"#top\">↑ Back to top</a></li>
         {toc_html}
       </ul>
   </div></nav>
 
-  <main class="container">
+  <main class=\"container\">
 
     <section>
-        <div class="meta">
-        <div><strong>Repository:</strong> <a href="{html.escape(repo_url)}">{html.escape(repo_url)}</a></div>
+        <div class=\"meta\">
+        <div><strong>Repository:</strong> <a href=\"{html.escape(repo_url)}\">{html.escape(repo_url)}</a></div>
         <small><strong>HEAD commit:</strong> {html.escape(head_commit)}</small>
-        <div class="counts">
-            <strong>Total files:</strong> {total_files} · <strong>Rendered:</strong> {len(rendered)} · <strong>Skipped:</strong> {len(skipped_binary) + len(skipped_large) + len(skipped_ignored)}
-        </div>
+        <div class=\"counts\">
+            <strong>Total files:</strong> {total_files} · <strong>Rendered:</strong> {len(rendered)} · <strong>Skipped:</strong> {len(skipped_binary) + len(skipped_large) + len(skipped_ignored)}</div>
         </div>
     </section>
 
-    <div class="view-toggle">
+    <div class=\"view-toggle\">
       <strong>View:</strong>
-      <button class="toggle-btn active" onclick="showHumanView()">👤 Human</button>
-      <button class="toggle-btn" onclick="showLLMView()">🤖 LLM</button>
+      <button class=\"toggle-btn active\" onclick=\"showHumanView()\">👤 Human</button>
+      <button class=\"toggle-btn\" onclick=\"showLLMView()\">🤖 LLM</button>
     </div>
 
-    <div id="human-view">
+    <div id=\"human-view\">
       <section>
         <h2>Directory tree</h2>
         <pre>{html.escape(tree_text)}</pre>
       </section>
 
-      <section class="toc-top">
+      <section class=\"toc-top\">
         <h2>Table of contents ({len(rendered)})</h2>
-        <ul class="toc">{toc_html}</ul>
+        <ul class=\"toc\">{toc_html}</ul>
       </section>
 
       <section>
@@ -437,15 +425,15 @@ def build_html(repo_url: str, repo_dir: pathlib.Path, head_commit: str, infos: L
         {skipped_html}
       </section>
 
-      {''.join(sections)}
+      {"".join(sections)}
     </div>
 
-    <div id="llm-view">
+    <div id=\"llm-view\">
       <section>
         <h2>🤖 LLM View - CXML Format</h2>
         <p>Copy the text below and paste it to an LLM for analysis:</p>
-        <textarea id="llm-text" readonly>{html.escape(cxml_text)}</textarea>
-        <div class="copy-hint">
+        <textarea id=\"llm-text\" readonly>{html.escape(cxml_text)}</textarea>
+        <div class=\"copy-hint\">
           💡 <strong>Tip:</strong> Click in the text area and press Ctrl+A (Cmd+A on Mac) to select all, then Ctrl+C (Cmd+C) to copy.
         </div>
       </section>
@@ -482,7 +470,6 @@ function showLLMView() {{
 
 def derive_temp_output_path(repo_url: str) -> pathlib.Path:
     """Derive a temporary output path from the repo URL."""
-    # Extract repo name from URL like https://github.com/owner/repo or https://github.com/owner/repo.git
     parts = repo_url.rstrip('/').split('/')
     if len(parts) >= 2:
         repo_name = parts[-1]
@@ -491,7 +478,6 @@ def derive_temp_output_path(repo_url: str) -> pathlib.Path:
         filename = f"{repo_name}.html"
     else:
         filename = "repo.html"
-    
     return pathlib.Path(tempfile.gettempdir()) / filename
 
 
@@ -502,8 +488,7 @@ def main() -> int:
     ap.add_argument("--max-bytes", type=int, default=MAX_DEFAULT_BYTES, help="Max file size to render (bytes); larger files are listed but skipped")
     ap.add_argument("--no-open", action="store_true", help="Don't open the HTML file in browser after generation")
     args = ap.parse_args()
-    
-    # Set default output path if not provided
+
     if args.out is None:
         args.out = str(derive_temp_output_path(args.repo_url))
 
